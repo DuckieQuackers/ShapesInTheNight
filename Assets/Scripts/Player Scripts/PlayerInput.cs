@@ -37,4 +37,13 @@ public class PlayerInput
     {
         return _aimAction.ReadValue<Vector2>();
     }
+
+    public float GetShootInput()
+    {
+        return _shootAction.ReadValue<float>();
+    }
+    public float GetFlashInput()
+    {
+        return _flashAction.ReadValue<float>();
+    }
 }
