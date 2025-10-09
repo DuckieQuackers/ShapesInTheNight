@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerController : MonoBehaviour
+public class PlayerController : MonoBehaviour, iDamage
 {
     public enum AnimationTriggers { };
     public enum PlayerStates {IDLE, AIM, FLASH, HURT, DEAD };
@@ -17,13 +17,18 @@ public class PlayerController : MonoBehaviour
 
     //Outside components
     [SerializeField] InputActionAsset _playerActions;
+    [SerializeField] GameObject _dartAsset;
     Camera _camera;
     PlayerInput _inputScript;
     public PlayerInput InputScript { get { return _inputScript; } }
 
     //Player variables
     [SerializeField] float _moveSpeed;
+    [SerializeField] float _dartSpeed;
+    [SerializeField] float _dartDamage;
+    [SerializeField] float _maxHP;
     float _currentSpeed;
+    float _currentHP;
 
 
 
@@ -65,7 +70,10 @@ public class PlayerController : MonoBehaviour
 
     public Vector2 GetMouseDirection()
     {
-        return (_camera.ScreenToWorldPoint(_inputScript.GetAimVector()) - transform.position).normalized;
+        Vector3 mouse_vec = _camera.ScreenToWorldPoint(_inputScript.GetAimVector());
+        mouse_vec.z = 0;
+
+        return (mouse_vec - transform.position).normalized;
     }
 
     public void SetWalkSpeed(float new_speed)
@@ -76,5 +84,17 @@ public class PlayerController : MonoBehaviour
     public PlayerState GetPlayerState(PlayerController.PlayerStates state)
     {
         return _stateList[state];
+    }
+
+    public void Spawndart()
+    {
+        DartScript dart = Instantiate(_dartAsset, transform.position, Quaternion.identity).GetComponent<DartScript>();
+
+        dart.Init(_dartDamage, GetMouseDirection() * _dartSpeed);
+    }
+
+    public void TakeDamage(float damage)
+    {
+        _currentHP -= damage;
     }
 }

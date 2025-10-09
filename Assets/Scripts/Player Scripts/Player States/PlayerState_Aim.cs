@@ -16,7 +16,7 @@ public class PlayerState_Aim : PlayerState
 
     public override void ExitState()
     {
-
+        m_playerContext.Spawndart();
     }
 
     public override void Update()
