@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 
 public class PlayerController : MonoBehaviour, iDamage
 {
@@ -13,11 +14,13 @@ public class PlayerController : MonoBehaviour, iDamage
     #region States
     PlayerState_Idle _idleState;
     PlayerState_Aim _aimState;
+    PlayerState_Flash _flashState;
     #endregion
 
     //Outside components
     [SerializeField] InputActionAsset _playerActions;
     [SerializeField] GameObject _dartAsset;
+    [SerializeField] GameObject _flashConeAsset;
     Camera _camera;
     PlayerInput _inputScript;
     public PlayerInput InputScript { get { return _inputScript; } }
@@ -37,6 +40,7 @@ public class PlayerController : MonoBehaviour, iDamage
         _stateMachine = new StateMachine();
         _idleState = new PlayerState_Idle(this, _stateMachine);
         _aimState = new PlayerState_Aim(this, _stateMachine);
+        _flashState = new PlayerState_Flash(this, _stateMachine);
 
         _inputScript = new PlayerInput(_playerActions);
     }
@@ -46,6 +50,7 @@ public class PlayerController : MonoBehaviour, iDamage
     {
         _stateList.Add(PlayerStates.IDLE, _idleState);
         _stateList.Add(PlayerStates.AIM, _aimState);
+        _stateList.Add(PlayerStates.FLASH, _flashState);
 
         _inputScript.EnableInput();
         _stateMachine.Init(_idleState);
@@ -68,7 +73,7 @@ public class PlayerController : MonoBehaviour, iDamage
         transform.position = new Vector2(transform.position.x + input_vector.x, transform.position.y + input_vector.y);
     }
 
-    public Vector2 GetMouseDirection()
+    public Vector3 GetMousePosition()
     {
         Vector3 mouse_vec = _camera.ScreenToWorldPoint(_inputScript.GetAimVector());
         mouse_vec.z = 0;
@@ -90,7 +95,17 @@ public class PlayerController : MonoBehaviour, iDamage
     {
         DartScript dart = Instantiate(_dartAsset, transform.position, Quaternion.identity).GetComponent<DartScript>();
 
-        dart.Init(_dartDamage, GetMouseDirection() * _dartSpeed);
+        dart.Init(_dartDamage, GetMousePosition() * _dartSpeed);
+    }
+
+    public void SetConeActive(bool active)
+    {
+        _flashConeAsset.SetActive(active);
+    }
+
+    public void SetConeAngle()
+    {
+        _flashConeAsset.transform.rotation = Quaternion.LookRotation(transform.forward, -GetMousePosition());
     }
 
     public void TakeDamage(float damage)

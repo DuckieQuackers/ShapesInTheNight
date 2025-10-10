@@ -25,5 +25,9 @@ public class PlayerState_Idle : PlayerState
         {
             m_stateMachine.ChangeState(m_playerContext.GetPlayerState(PlayerController.PlayerStates.AIM));
         }
+        else if (m_playerContext.InputScript.GetFlashInput() > 0)
+        {
+            m_stateMachine.ChangeState(m_playerContext.GetPlayerState(PlayerController.PlayerStates.FLASH));
+        }
     }
 }

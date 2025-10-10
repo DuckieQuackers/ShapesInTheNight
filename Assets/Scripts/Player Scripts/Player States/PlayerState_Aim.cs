@@ -11,7 +11,7 @@ public class PlayerState_Aim : PlayerState
 
     public override void EnterState()
     {
-        m_playerContext.SetWalkSpeed(0.5f);
+        m_playerContext.SetWalkSpeed(0.33f);
     }
 
     public override void ExitState()
