@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Runtime.InteropServices.WindowsRuntime;
 using UnityEngine;
 
 public class ShadowController : MonoBehaviour
@@ -14,6 +15,10 @@ public class ShadowController : MonoBehaviour
     ShadowState_Roaming _roamingState;
     ShadowState_Exposed _exposedState;
     #endregion
+
+    [SerializeField] float _moveSpeed;
+    [SerializeField] float _damage;
+    public float MoveSpeed { get { return _moveSpeed; } }
 
     private void Awake()
     {
@@ -41,5 +46,21 @@ public class ShadowController : MonoBehaviour
     public ShadowState GetShadowState(ShadowStates state)
     {
         return _stateList[state];
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+            collision.gameObject.GetComponent<iDamage>().TakeDamage(_damage);
+    }
+
+    public void Expose()
+    {
+        _stateMachine.ChangeState(_exposedState);
+    }
+
+    public void Die()
+    {
+        Destroy(gameObject);
     }
 }

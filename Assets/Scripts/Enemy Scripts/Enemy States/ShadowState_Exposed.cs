@@ -6,10 +6,12 @@ public class ShadowState_Exposed : ShadowState
 
     public override void AnimationTriggerEvent(ShadowController.AnimationTriggers trigger)
     {
+        //When animation finishes, destory the shadow
     }
 
     public override void EnterState()
     {
+        m_shadowContext.GetComponent<Collider2D>().enabled = false;
     }
 
     public override void ExitState()
@@ -18,5 +20,7 @@ public class ShadowState_Exposed : ShadowState
 
     public override void Update()
     {
+        //Temporary until animations are impemented
+        m_shadowContext.Die();
     }
 }
