@@ -1,0 +1,45 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class ShadowController : MonoBehaviour
+{
+    public enum AnimationTriggers { };
+    public enum ShadowStates {SPAWNING, ROAMING, EXPOSED};
+
+    //State machine variables
+    Dictionary<ShadowStates, ShadowState> _stateList = new Dictionary<ShadowStates, ShadowState>();
+    StateMachine _stateMachine;
+    #region Shadow States
+    ShadowState_Spawning _spawningState;
+    ShadowState_Roaming _roamingState;
+    ShadowState_Exposed _exposedState;
+    #endregion
+
+    private void Awake()
+    {
+        _stateMachine = new StateMachine();
+
+        _spawningState = new ShadowState_Spawning(this, _stateMachine);
+        _roamingState = new ShadowState_Roaming(this, _stateMachine);
+        _exposedState = new ShadowState_Exposed(this, _stateMachine);
+    }
+
+    void Start()
+    {
+        _stateList.Add(ShadowStates.SPAWNING, _spawningState);
+        _stateList.Add(ShadowStates.ROAMING, _roamingState);
+        _stateList.Add(ShadowStates.EXPOSED, _exposedState);
+        _stateMachine.Init(_spawningState);
+    }
+
+
+    void Update()
+    {
+        _stateMachine.CurrentState.Update();
+    }
+
+    public ShadowState GetShadowState(ShadowStates state)
+    {
+        return _stateList[state];
+    }
+}

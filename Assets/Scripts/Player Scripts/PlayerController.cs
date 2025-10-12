@@ -51,9 +51,10 @@ public class PlayerController : MonoBehaviour, iDamage
         _stateList.Add(PlayerStates.IDLE, _idleState);
         _stateList.Add(PlayerStates.AIM, _aimState);
         _stateList.Add(PlayerStates.FLASH, _flashState);
+        _stateMachine.Init(_idleState);
 
         _inputScript.EnableInput();
-        _stateMachine.Init(_idleState);
+
         _camera = FindFirstObjectByType<Camera>();
 
         _currentSpeed = _moveSpeed;
@@ -86,7 +87,7 @@ public class PlayerController : MonoBehaviour, iDamage
         _currentSpeed = _moveSpeed * new_speed;
     }
 
-    public PlayerState GetPlayerState(PlayerController.PlayerStates state)
+    public PlayerState GetPlayerState(PlayerStates state)
     {
         return _stateList[state];
     }
