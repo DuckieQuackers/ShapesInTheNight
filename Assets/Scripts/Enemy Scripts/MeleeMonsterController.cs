@@ -15,6 +15,6 @@ public class MeleeMonsterController : MonsterControllerBase
     {
         base.Start();
 
-        m_stateList.Add(MonsterStates.ATTACK1, _attackState);
+        m_stateList.Add(MonsterStates.ATTACK, _attackState);
     }
 }

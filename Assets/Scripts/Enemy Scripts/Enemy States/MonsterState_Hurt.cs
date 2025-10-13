@@ -14,7 +14,7 @@ public class MonsterState_Hurt : MonsterState
 
     public override void EnterState()
     {
-        _timer = m_monsterContext.GetStunDuration();
+        _timer = m_monsterContext.HitStunDuration;
     }
 
     public override void ExitState()
@@ -27,7 +27,7 @@ public class MonsterState_Hurt : MonsterState
         _timer -= Time.deltaTime;
 
         if( _timer < 0)
-            m_stateMachine.ChangeState(m_monsterContext.GetMonsterState(MonsterControllerBase.MonsterStates.ATTACK1));
+            m_stateMachine.ChangeState(m_monsterContext.GetMonsterState(MonsterControllerBase.MonsterStates.MOVING));
     }
 }
 

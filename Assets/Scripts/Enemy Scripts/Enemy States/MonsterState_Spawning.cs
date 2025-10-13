@@ -27,7 +27,7 @@ public class MonsterState_Spawning : MonsterState
         _timer -= Time.deltaTime;
 
         if (_timer < 0) 
-            m_stateMachine.ChangeState(m_monsterContext.GetMonsterState(MonsterControllerBase.MonsterStates.ATTACK1));
+            m_stateMachine.ChangeState(m_monsterContext.GetMonsterState(MonsterControllerBase.MonsterStates.MOVING));
     }
 }
 

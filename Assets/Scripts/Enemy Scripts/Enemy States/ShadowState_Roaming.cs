@@ -28,8 +28,6 @@ public class ShadowState_Roaming : ShadowState
             _targetPosition.z = 0;
 
             _velocity = (_targetPosition - m_shadowContext.transform.position).normalized * m_shadowContext.MoveSpeed;
-            Debug.Log(_targetPosition);
-            Debug.Log(_velocity);
         }
 
         m_shadowContext.transform.position = m_shadowContext.transform.position + _velocity * Time.deltaTime;
