@@ -16,10 +16,12 @@ public class ShadowController : MonoBehaviour
     ShadowState_Exposed _exposedState;
     #endregion
 
+    [SerializeField] List<GameObject> _monsterList;
     Collider2D _collider;
 
     [SerializeField] float _moveSpeed;
     [SerializeField] float _damage;
+
     public float MoveSpeed { get { return _moveSpeed; } }
 
     private void Awake()
@@ -66,6 +68,9 @@ public class ShadowController : MonoBehaviour
 
     public void Die()
     {
+        if(Random.value <= GameManager.Instance.GetSpawnChance())
+            Instantiate(_monsterList[Random.Range(0, _monsterList.Count - 1)], transform.position, Quaternion.identity);
+
         Destroy(gameObject);
     }
 

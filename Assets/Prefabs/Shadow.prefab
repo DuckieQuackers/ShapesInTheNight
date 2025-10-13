@@ -102,6 +102,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7c325955c1991a429624035a62688a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _monsterList:
+  - {fileID: 6181071425462158270, guid: 4783da14acdb95048a582f63cef69c6a, type: 3}
   _moveSpeed: 3
   _damage: 1
 --- !u!50 &4408406132481354483
@@ -130,7 +132,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!61 &3067266305141687203
 BoxCollider2D:
   m_ObjectHideFlags: 0
