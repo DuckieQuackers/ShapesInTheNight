@@ -16,6 +16,8 @@ public class ShadowController : MonoBehaviour
     ShadowState_Exposed _exposedState;
     #endregion
 
+    Collider2D _collider;
+
     [SerializeField] float _moveSpeed;
     [SerializeField] float _damage;
     public float MoveSpeed { get { return _moveSpeed; } }
@@ -35,6 +37,9 @@ public class ShadowController : MonoBehaviour
         _stateList.Add(ShadowStates.ROAMING, _roamingState);
         _stateList.Add(ShadowStates.EXPOSED, _exposedState);
         _stateMachine.Init(_spawningState);
+
+        _collider = GetComponent<Collider2D>();
+        ToggleCollider(false);
     }
 
 
@@ -62,5 +67,10 @@ public class ShadowController : MonoBehaviour
     public void Die()
     {
         Destroy(gameObject);
+    }
+
+    public void ToggleCollider(bool setting)
+    {
+        _collider.enabled = setting;
     }
 }

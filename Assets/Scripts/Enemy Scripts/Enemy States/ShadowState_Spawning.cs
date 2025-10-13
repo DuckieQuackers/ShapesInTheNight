@@ -18,6 +18,7 @@ public class ShadowState_Spawning : ShadowState
 
     public override void ExitState()
     {
+        m_shadowContext.ToggleCollider(true);
     }
 
     public override void Update()

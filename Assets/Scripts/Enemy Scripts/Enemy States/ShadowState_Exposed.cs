@@ -11,7 +11,7 @@ public class ShadowState_Exposed : ShadowState
 
     public override void EnterState()
     {
-        m_shadowContext.GetComponent<Collider2D>().enabled = false;
+        m_shadowContext.ToggleCollider(false);
     }
 
     public override void ExitState()
