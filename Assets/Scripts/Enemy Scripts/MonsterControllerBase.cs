@@ -13,22 +13,30 @@ public class MonsterControllerBase : MonoBehaviour, iDamage
     #region Monster states
     MonsterState_Spawning _spawnState;
     MonsterState_Hurt _hurtState;
+    MonsterState_Idle _idleState;
     MonsterState_Moving _movingState;
     MonsterState_Dead _deadState;
     #endregion
 
     Collider2D _collider;
 
-    [SerializeField] protected float m_maxHP;
-    [SerializeField] protected float m_moveSpeed;
-    [SerializeField] protected float m_hitStunDuration;
-    [SerializeField] protected float m_roamRange;
+    [SerializeField] float _maxHP;
+    [SerializeField] float _moveSpeed;
+    [SerializeField] float _damage;
+    [SerializeField] float _hitStunDuration;
+    [SerializeField] float _idlePauseDuration;
+    [SerializeField] float _roamRange;
+    [SerializeField] float _aggressionLevel;
     protected float m_currentHP;
     protected float m_currentSpeed;
+    bool _damageable;
 
-    public float MoveSpeed { get { return m_moveSpeed; } }
-    public float RoamRange { get { return m_roamRange; } }
-    public float HitStunDuration { get { return m_hitStunDuration; } }
+    public float MoveSpeed { get { return _moveSpeed; } }
+    public float Damage { get { return _damage; } }
+    public float RoamRange { get { return _roamRange; } }
+    public float HitStunDuration { get { return _hitStunDuration; } }
+    public float IdlePauseDuration { get { return _idlePauseDuration; } }
+    public float AggressionLevel { get { return _aggressionLevel; } }
 
     protected virtual void Awake()
     {
@@ -37,6 +45,7 @@ public class MonsterControllerBase : MonoBehaviour, iDamage
         _movingState = new MonsterState_Moving(this, m_stateMachine);
         _hurtState = new MonsterState_Hurt(this, m_stateMachine);
         _deadState = new MonsterState_Dead(this, m_stateMachine);
+        _idleState = new MonsterState_Idle(this, m_stateMachine);
     }
 
     protected virtual void Start()
@@ -45,9 +54,12 @@ public class MonsterControllerBase : MonoBehaviour, iDamage
         m_stateList.Add(MonsterStates.MOVING, _movingState);
         m_stateList.Add(MonsterStates.HURT, _hurtState);
         m_stateList.Add(MonsterStates.DEAD, _deadState);
+        m_stateList.Add(MonsterStates.IDLE, _idleState);
         m_stateMachine.Init(_spawnState);
 
-        m_currentHP = m_maxHP;
+        _collider = GetComponent<Collider2D>();
+
+        m_currentHP = _maxHP;
     }
 
     void Update()
@@ -66,6 +78,8 @@ public class MonsterControllerBase : MonoBehaviour, iDamage
 
         if (m_currentHP <= 0)
             m_stateMachine.ChangeState(_deadState);
+        else
+            m_stateMachine.ChangeState(_hurtState);
     }
 
     public void ToggleCollider(bool setting)
@@ -80,6 +94,21 @@ public class MonsterControllerBase : MonoBehaviour, iDamage
 
     public void SetSpeed(float percent)
     {
-        m_currentSpeed = m_moveSpeed * percent;
+        m_currentSpeed = _moveSpeed * percent;
+    }
+
+    public Vector3 GeneratePointNearPosition(Vector3 position, float range)
+    {
+        Vector3 screen_pos = Camera.main.WorldToScreenPoint(position);
+        Debug.Log(screen_pos.ToString());
+        Vector3 output = position + (new Vector3(Random.value, Random.value, 0) * range);
+        Mathf.Clamp(output.x, Camera.main.scaledPixelHeight, 0);
+        return output;
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+            collision.gameObject.GetComponent<iDamage>().TakeDamage(_damage);
     }
 }

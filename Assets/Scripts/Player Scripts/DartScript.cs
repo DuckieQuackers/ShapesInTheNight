@@ -26,6 +26,7 @@ public class DartScript : MonoBehaviour
         if (collision.gameObject.CompareTag("Monster"))
         {
             collision.GetComponent<iDamage>().TakeDamage(_damage);
+            Destroy(gameObject);
         }
     }
 }

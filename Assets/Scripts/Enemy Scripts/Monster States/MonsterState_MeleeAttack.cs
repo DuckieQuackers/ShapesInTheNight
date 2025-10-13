@@ -3,10 +3,14 @@ using UnityEngine;
 
 public class MonsterState_MeleeAttack : MonsterState
 {
+    MeleeMonsterController _meleeContext;
     Vector3 _targetPosition;
     Vector3 _velocity;
 
-    public MonsterState_MeleeAttack(MonsterControllerBase controller, StateMachine machine) : base(controller, machine) { }
+    public MonsterState_MeleeAttack(MonsterControllerBase controller, StateMachine machine) : base(controller, machine) 
+    {
+        _meleeContext = (MeleeMonsterController) controller;
+    }
 
     public override void AnimationTriggerEvent(MonsterControllerBase.AnimationTriggers trigger)
     {
@@ -14,7 +18,7 @@ public class MonsterState_MeleeAttack : MonsterState
 
     public override void EnterState()
     {
-        m_monsterContext.SetSpeed(1.25f);
+        m_monsterContext.SetSpeed(_meleeContext.ChargeSpeed);
         _targetPosition = GameManager.Instance.PlayerObject.transform.position;
         _velocity = (_targetPosition - m_monsterContext.transform.position).normalized * m_monsterContext.MoveSpeed;
     }

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1308735686135316521}
   - component: {fileID: 4408406132481354483}
   - component: {fileID: 3067266305141687203}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Shadow
   m_TagString: Shadow
   m_Icon: {fileID: 0}

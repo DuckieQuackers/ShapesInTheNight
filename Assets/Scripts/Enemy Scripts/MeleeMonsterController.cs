@@ -4,6 +4,9 @@ using UnityEngine;
 public class MeleeMonsterController : MonsterControllerBase
 {
     MonsterState_MeleeAttack _attackState;
+    [SerializeField] float _chargeSpeed;
+
+    public float ChargeSpeed { get { return _chargeSpeed; } }
 
     protected override void Awake()
     {
