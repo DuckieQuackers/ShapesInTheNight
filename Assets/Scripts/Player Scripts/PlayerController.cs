@@ -52,12 +52,14 @@ public class PlayerController : MonoBehaviour, iDamage
         _stateList.Add(PlayerStates.AIM, _aimState);
         _stateList.Add(PlayerStates.FLASH, _flashState);
         _stateMachine.Init(_idleState);
+        UiManager.Instance.InitUI();
 
         _inputScript.EnableInput();
 
         _camera = FindFirstObjectByType<Camera>();
 
         _currentSpeed = _moveSpeed;
+        _currentHP = _maxHP;
     }
 
 
@@ -112,5 +114,10 @@ public class PlayerController : MonoBehaviour, iDamage
     public void TakeDamage(float damage)
     {
         _currentHP -= damage;
+
+        float ratio = _currentHP / _maxHP;
+        Debug.Log(ratio);
+
+        UiManager.Instance.UpdateHealthBar(_currentHP/_maxHP);
     }
 }

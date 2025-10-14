@@ -106,6 +106,7 @@ MonoBehaviour:
   - {fileID: 6181071425462158270, guid: 4783da14acdb95048a582f63cef69c6a, type: 3}
   _moveSpeed: 3
   _damage: 1
+  _pointValue: 5
 --- !u!50 &4408406132481354483
 Rigidbody2D:
   serializedVersion: 5

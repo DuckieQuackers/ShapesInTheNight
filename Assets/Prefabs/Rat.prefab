@@ -109,6 +109,7 @@ MonoBehaviour:
   _idlePauseDuration: 1
   _roamRange: 3
   _aggressionLevel: 0.5
+  _pointValue: 10
   _chargeSpeed: 2
 --- !u!61 &3865161294921335814
 BoxCollider2D:

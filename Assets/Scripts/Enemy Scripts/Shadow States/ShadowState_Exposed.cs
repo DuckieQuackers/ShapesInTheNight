@@ -12,6 +12,7 @@ public class ShadowState_Exposed : ShadowState
     public override void EnterState()
     {
         m_shadowContext.ToggleCollider(false);
+        GameManager.Instance.AwardPoints(m_shadowContext.PointValue);
     }
 
     public override void ExitState()

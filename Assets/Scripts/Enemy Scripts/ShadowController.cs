@@ -21,8 +21,10 @@ public class ShadowController : MonoBehaviour
 
     [SerializeField] float _moveSpeed;
     [SerializeField] float _damage;
+    [SerializeField] float _pointValue;
 
     public float MoveSpeed { get { return _moveSpeed; } }
+    public float PointValue { get { return _pointValue; } }
 
     private void Awake()
     {

@@ -368,4 +368,4 @@ MonoBehaviour:
   _moveSpeed: 5
   _dartSpeed: 25
   _dartDamage: 1
-  _maxHP: 5
+  _maxHP: 10

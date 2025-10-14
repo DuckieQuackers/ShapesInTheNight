@@ -16,6 +16,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] float _spawnCooldownReduction;
     [SerializeField] float _spawnCooldownSpread;
     float _spawnTimer;
+    float _playerScore;
 
     public float GameTime { get { return _gameTime; } }
     public PlayerController PlayerController { get { return _playerScript; } }
@@ -58,5 +59,11 @@ public class GameManager : MonoBehaviour
         }
 
         _spawnTimer = _spawnCoolDown + Random.Range(-_spawnCooldownSpread, _spawnCooldownSpread) - (GetDifficultyValue() * _spawnCooldownReduction);
+    }
+
+    public void AwardPoints(float points)
+    {
+        _playerScore += points;
+        UiManager.Instance.UpdateScoreCounter(_playerScore);
     }
 }

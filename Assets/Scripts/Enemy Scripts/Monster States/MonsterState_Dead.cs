@@ -13,6 +13,7 @@ public class MonsterState_Dead : MonsterState
     public override void EnterState()
     {
         m_monsterContext.ToggleCollider(false);
+        GameManager.Instance.AwardPoints(m_monsterContext.PointValue);
     }
 
     public override void ExitState()

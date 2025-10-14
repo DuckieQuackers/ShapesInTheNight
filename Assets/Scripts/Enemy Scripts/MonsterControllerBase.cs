@@ -27,12 +27,13 @@ public class MonsterControllerBase : MonoBehaviour, iDamage
     [SerializeField] float _idlePauseDuration;
     [SerializeField] float _roamRange;
     [SerializeField] float _aggressionLevel;
+    [SerializeField] float _pointValue;
     protected float m_currentHP;
     protected float m_currentSpeed;
     bool _damageable;
 
     public float MoveSpeed { get { return _moveSpeed; } }
-    public float Damage { get { return _damage; } }
+    public float PointValue { get { return _pointValue; } }
     public float RoamRange { get { return _roamRange; } }
     public float HitStunDuration { get { return _hitStunDuration; } }
     public float IdlePauseDuration { get { return _idlePauseDuration; } }
