@@ -68,7 +68,7 @@ public class ShadowController : MonoBehaviour
 
     public void Die()
     {
-        if(Random.value <= GameManager.Instance.GetSpawnChance())
+        if(Random.value <= GameManager.Instance.GetDifficultyValue())
             Instantiate(_monsterList[Random.Range(0, _monsterList.Count - 1)], transform.position, Quaternion.identity);
 
         Destroy(gameObject);

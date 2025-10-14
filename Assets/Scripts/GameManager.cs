@@ -6,8 +6,16 @@ public class GameManager : MonoBehaviour
     PlayerController _playerScript;
     GameObject _playerObject;
     float _gameTime;
+    [SerializeField] GameObject _shadowPrefab;
 
-    [SerializeField][Range(30f, 180f)] float _difficultyCurve;
+    //Difficulty curve is the number of seconds it takes for many difficulty scaling variables to reach half their maximum value
+    [SerializeField][Range(60f, 600f)] float _difficultyCurve;
+    [SerializeField] float _spawnCoolDown;
+    [SerializeField] float _numberOfEnemySpawns;
+    [SerializeField] float _numberOfEnemySpread;
+    [SerializeField] float _spawnCooldownReduction;
+    [SerializeField] float _spawnCooldownSpread;
+    float _spawnTimer;
 
     public float GameTime { get { return _gameTime; } }
     public PlayerController PlayerController { get { return _playerScript; } }
@@ -22,17 +30,33 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        
+        SpawnShadows();
     }
 
 
     void Update()
     {
         _gameTime += Time.deltaTime;
+        _spawnTimer -= Time.deltaTime;
+
+        if (_spawnTimer <= 0)
+            SpawnShadows();
     }
 
-    public float GetSpawnChance()
+    public float GetDifficultyValue()
     {
-        return -(_difficultyCurve / (_gameTime + _difficultyCurve)) + 1.0f;
+        return -(_difficultyCurve / (_gameTime + _difficultyCurve)) + 1;
+    }
+
+    void SpawnShadows()
+    {
+        float number_of_enemies = GetDifficultyValue() * _numberOfEnemySpawns  + Random.Range(0, _numberOfEnemySpread);
+
+        for(int i = 0;  i < number_of_enemies; i++)
+        {
+            Instantiate(_shadowPrefab, Camera.main.ViewportToWorldPoint(new Vector2(Random.value, Random.value)), Quaternion.identity);
+        }
+
+        _spawnTimer = _spawnCoolDown + Random.Range(-_spawnCooldownSpread, _spawnCooldownSpread) - (GetDifficultyValue() * _spawnCooldownReduction);
     }
 }

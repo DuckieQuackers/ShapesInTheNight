@@ -44,4 +44,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f067e1c053994fa4086cdf839aaa84fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _difficultyCurve: 60
+  _shadowPrefab: {fileID: 3353770023702204216, guid: cc152c6fdd056da4ab677e37fd0320b3, type: 3}
+  _difficultyCurve: 240
+  _spawnCoolDown: 10
+  _numberOfEnemySpawns: 15
+  _numberOfEnemySpread: 5
+  _spawnCooldownReduction: 5
+  _spawnCooldownSpread: 2
