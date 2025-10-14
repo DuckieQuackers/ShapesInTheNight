@@ -15,6 +15,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] float _numberOfEnemySpread;
     [SerializeField] float _spawnCooldownReduction;
     [SerializeField] float _spawnCooldownSpread;
+    [SerializeField] int _maxShadowCount;
+    int _shadowCount;
     float _spawnTimer;
     float _playerScore;
     bool _paused;
@@ -56,7 +58,13 @@ public class GameManager : MonoBehaviour
 
         for(int i = 0;  i < number_of_enemies; i++)
         {
-            Instantiate(_shadowPrefab, Camera.main.ViewportToWorldPoint(new Vector2(Random.value, Random.value)), Quaternion.identity);
+            if(_shadowCount >= _maxShadowCount)
+                break;
+
+            Vector3 spawn_pos = Camera.main.ViewportToWorldPoint(new Vector2(Random.value, Random.value));
+            spawn_pos.z = 0;
+            Instantiate(_shadowPrefab, spawn_pos, Quaternion.identity);
+            _shadowCount++;
         }
 
         _spawnTimer = _spawnCoolDown + Random.Range(-_spawnCooldownSpread, _spawnCooldownSpread) - (GetDifficultyValue() * _spawnCooldownReduction);
@@ -66,6 +74,11 @@ public class GameManager : MonoBehaviour
     {
         _playerScore += points;
         UiManager.Instance.UpdateScoreCounter(_playerScore);
+    }
+
+    public void ReportShadowDeath()
+    {
+        _shadowCount--;
     }
 
     public void TogglePause()

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1210312988625971651}
   - component: {fileID: 8399965864927036064}
   - component: {fileID: 5749977463593822082}
-  - component: {fileID: 4112412928709577541}
+  - component: {fileID: -32214041479418250}
   m_Layer: 0
   m_Name: Dart
   m_TagString: Untagged
@@ -125,7 +125,7 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
---- !u!114 &4112412928709577541
+--- !u!114 &-32214041479418250
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -137,3 +137,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c27542b141247a49b476b72f2309daf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _targetTag: Monster
+  _lifeTime: 5

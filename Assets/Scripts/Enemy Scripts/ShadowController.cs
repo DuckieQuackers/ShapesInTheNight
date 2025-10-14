@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class ShadowController : MonoBehaviour
 {
-    public enum AnimationTriggers { };
+    public enum AnimationTriggers {FINISHED_SPAWNING, FINISHED_EXPOSED };
     public enum ShadowStates {SPAWNING, ROAMING, EXPOSED};
 
     //State machine variables
@@ -18,6 +18,7 @@ public class ShadowController : MonoBehaviour
 
     [SerializeField] List<GameObject> _monsterList;
     Collider2D _collider;
+    Animator _animator;
 
     [SerializeField] float _moveSpeed;
     [SerializeField] float _damage;
@@ -43,6 +44,7 @@ public class ShadowController : MonoBehaviour
         _stateMachine.Init(_spawningState);
 
         _collider = GetComponent<Collider2D>();
+        _animator = GetComponent<Animator>();
         ToggleCollider(false);
     }
 
@@ -65,13 +67,17 @@ public class ShadowController : MonoBehaviour
 
     public void Expose()
     {
-        _stateMachine.ChangeState(_exposedState);
+        if (_stateMachine.CurrentState != _spawningState)
+        {
+            _animator.SetTrigger("Exposed");
+            _stateMachine.ChangeState(_exposedState);
+        }
     }
 
     public void Die()
     {
         if(Random.value <= GameManager.Instance.GetDifficultyValue())
-            Instantiate(_monsterList[Random.Range(0, _monsterList.Count - 1)], transform.position, Quaternion.identity);
+            Instantiate(_monsterList[Random.Range(0, _monsterList.Count)], transform.position, Quaternion.identity);
 
         Destroy(gameObject);
     }
@@ -79,5 +85,11 @@ public class ShadowController : MonoBehaviour
     public void ToggleCollider(bool setting)
     {
         _collider.enabled = setting;
+    }
+
+    public void AnimationTriggerEvent(AnimationTriggers trigger)
+    {
+        ShadowState current = (ShadowState) _stateMachine.CurrentState;
+        current.AnimationTriggerEvent(trigger);
     }
 }

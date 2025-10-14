@@ -96,7 +96,7 @@ public class PlayerController : MonoBehaviour, iDamage
 
     public void Spawndart()
     {
-        DartScript dart = Instantiate(_dartAsset, transform.position, Quaternion.identity).GetComponent<DartScript>();
+        ProjectileScript dart = Instantiate(_dartAsset, transform.position, Quaternion.identity).GetComponent<ProjectileScript>();
 
         dart.Init(_dartDamage, GetMousePosition() * _dartSpeed);
     }

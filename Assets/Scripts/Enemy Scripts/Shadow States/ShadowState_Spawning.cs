@@ -9,7 +9,8 @@ public class ShadowState_Spawning : ShadowState
 
     public override void AnimationTriggerEvent(ShadowController.AnimationTriggers trigger)
     {
-        //When spawning animation is finished, go to roaming state
+        if(trigger == ShadowController.AnimationTriggers.FINISHED_SPAWNING)
+            m_stateMachine.ChangeState(m_shadowContext.GetShadowState(ShadowController.ShadowStates.ROAMING));
     }
 
     public override void EnterState()
@@ -23,11 +24,6 @@ public class ShadowState_Spawning : ShadowState
 
     public override void Update()
     {
-        //Temporary until animations are implemented
-        _timer -= Time.deltaTime;
-
-        if (_timer < 0) 
-            m_stateMachine.ChangeState(m_shadowContext.GetShadowState(ShadowController.ShadowStates.ROAMING));
     }
 }
 

@@ -1,13 +1,15 @@
 using UnityEngine;
 
-public class DartScript : MonoBehaviour
+public class ProjectileScript : MonoBehaviour
 {
+    [SerializeField] string _targetTag;
+    [SerializeField] float _lifeTime;
     float _damage;
     Vector3 _velocity;
 
     void Start()
     {
-        Destroy(gameObject, 5);
+        Destroy(gameObject, _lifeTime);
     }
 
     public void Init(float damage, Vector3 velocity)
@@ -23,7 +25,7 @@ public class DartScript : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.CompareTag("Monster"))
+        if (collision.gameObject.CompareTag(_targetTag))
         {
             collision.GetComponent<iDamage>().TakeDamage(_damage);
             Destroy(gameObject);

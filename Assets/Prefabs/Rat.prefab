@@ -102,12 +102,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57e59264f2f1bd041aad5d1c2fc5f450, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_damage: 1
   _maxHP: 2
-  _moveSpeed: 3
-  _damage: 0
+  _moveSpeed: 4
   _hitStunDuration: 1
   _idlePauseDuration: 1
-  _roamRange: 3
+  _roamRange: 2.5
   _aggressionLevel: 0.5
   _pointValue: 10
   _chargeSpeed: 2

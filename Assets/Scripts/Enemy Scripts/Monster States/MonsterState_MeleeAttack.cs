@@ -31,7 +31,7 @@ public class MonsterState_MeleeAttack : MonsterState
     public override void Update()
     {
         if (Vector3.Distance(m_monsterContext.transform.position, _targetPosition) < 0.5)
-            m_stateMachine.ChangeState(m_monsterContext.GetMonsterState(MonsterControllerBase.MonsterStates.MOVING));
+            m_stateMachine.ChangeState(m_monsterContext.GetMonsterState(MonsterControllerBase.MonsterStates.IDLE));
 
         m_monsterContext.transform.position = m_monsterContext.transform.position + _velocity * Time.deltaTime;
     }

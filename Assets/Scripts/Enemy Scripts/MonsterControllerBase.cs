@@ -20,9 +20,9 @@ public class MonsterControllerBase : MonoBehaviour, iDamage
 
     Collider2D _collider;
 
+    [SerializeField] protected float m_damage;
     [SerializeField] float _maxHP;
     [SerializeField] float _moveSpeed;
-    [SerializeField] float _damage;
     [SerializeField] float _hitStunDuration;
     [SerializeField] float _idlePauseDuration;
     [SerializeField] float _roamRange;
@@ -110,6 +110,6 @@ public class MonsterControllerBase : MonoBehaviour, iDamage
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Player"))
-            collision.gameObject.GetComponent<iDamage>().TakeDamage(_damage);
+            collision.gameObject.GetComponent<iDamage>().TakeDamage(m_damage);
     }
 }

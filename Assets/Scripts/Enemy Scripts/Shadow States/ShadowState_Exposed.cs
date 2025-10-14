@@ -6,13 +6,15 @@ public class ShadowState_Exposed : ShadowState
 
     public override void AnimationTriggerEvent(ShadowController.AnimationTriggers trigger)
     {
-        //When animation finishes, destory the shadow
+        if(trigger == ShadowController.AnimationTriggers.FINISHED_EXPOSED)
+            m_shadowContext.Die();
     }
 
     public override void EnterState()
     {
         m_shadowContext.ToggleCollider(false);
         GameManager.Instance.AwardPoints(m_shadowContext.PointValue);
+        GameManager.Instance.ReportShadowDeath();
     }
 
     public override void ExitState()
@@ -21,7 +23,5 @@ public class ShadowState_Exposed : ShadowState
 
     public override void Update()
     {
-        //Temporary until animations are impemented
-        m_shadowContext.Die();
     }
 }
