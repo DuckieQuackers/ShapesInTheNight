@@ -114,10 +114,14 @@ public class PlayerController : MonoBehaviour, iDamage
     public void TakeDamage(float damage)
     {
         _currentHP -= damage;
-
-        float ratio = _currentHP / _maxHP;
-        Debug.Log(ratio);
-
         UiManager.Instance.UpdateHealthBar(_currentHP/_maxHP);
+
+        if(_currentHP <= 0) 
+            GameManager.Instance.GameOver();
+    }
+
+    public void OnPause()
+    {
+        GameManager.Instance.TogglePause();
     }
 }

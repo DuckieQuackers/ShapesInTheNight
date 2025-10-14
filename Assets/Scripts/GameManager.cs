@@ -17,6 +17,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] float _spawnCooldownSpread;
     float _spawnTimer;
     float _playerScore;
+    bool _paused;
 
     public float GameTime { get { return _gameTime; } }
     public PlayerController PlayerController { get { return _playerScript; } }
@@ -65,5 +66,34 @@ public class GameManager : MonoBehaviour
     {
         _playerScore += points;
         UiManager.Instance.UpdateScoreCounter(_playerScore);
+    }
+
+    public void TogglePause()
+    {
+        _paused = !_paused;
+
+        UiManager.Instance.TogglePauseMenu(_paused);
+
+        if( _paused )
+            Time.timeScale = 0.0f;
+        else
+            Time.timeScale = 1.0f;
+    }
+    public void TogglePause(bool toggle)
+    {
+        _paused = toggle;
+
+        UiManager.Instance.TogglePauseMenu(_paused);
+
+        if (_paused)
+            Time.timeScale = 0.0f;
+        else
+            Time.timeScale = 1.0f;
+    }
+
+    public void GameOver()
+    {
+        Time.timeScale = 0.0f;
+        UiManager.Instance.ToggleGameOverMenu(true);
     }
 }

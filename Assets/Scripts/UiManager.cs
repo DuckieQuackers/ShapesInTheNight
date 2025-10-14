@@ -1,5 +1,7 @@
+using System.Threading;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class UiManager : MonoBehaviour
@@ -8,6 +10,8 @@ public class UiManager : MonoBehaviour
 
     [SerializeField] Slider _healthBar;
     [SerializeField] TMP_Text _scoreText;
+    [SerializeField] GameObject _pauseMenu;
+    [SerializeField] GameObject _gameOverMenu;
 
     private void Awake()
     {
@@ -28,5 +32,31 @@ public class UiManager : MonoBehaviour
     public void UpdateScoreCounter(float value)
     {
         _scoreText.text = "Score: " + value;
+    }
+
+    public void TogglePauseMenu(bool toggle)
+    {
+        _pauseMenu.SetActive(toggle);
+    }
+    public void ToggleGameOverMenu(bool toggle)
+    {
+        _pauseMenu.SetActive(toggle);
+    }
+
+    public void Resume()
+    {
+        GameManager.Instance.TogglePause(false);
+    }
+
+    public void Restart()
+    {
+        ToggleGameOverMenu(false);
+        Time.timeScale = 1.0f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public void Quit()
+    {
+        SceneManager.LoadScene("Main Menu");
     }
 }
