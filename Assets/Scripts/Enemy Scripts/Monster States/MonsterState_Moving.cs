@@ -13,12 +13,14 @@ public class MonsterState_Moving : MonsterState
 
     public override void EnterState()
     {
+        m_monsterContext.Animator.SetBool("Walking", true);
         _targetPosition = GameManager.Instance.PlayerObject.transform.position + (new Vector3(Random.Range(-1, 1), Random.Range(-1, 1), 0) * m_monsterContext.RoamRange);
         _velocity = (_targetPosition - m_monsterContext.transform.position).normalized * m_monsterContext.MoveSpeed;
     }
 
     public override void ExitState()
     {
+        m_monsterContext.Animator.SetBool("Walking", false);
     }
 
     public override void Update()

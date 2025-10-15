@@ -7,11 +7,13 @@ public class MonsterState_Dead : MonsterState
 
     public override void AnimationTriggerEvent(MonsterControllerBase.AnimationTriggers trigger)
     {
-        //When spawning animation is finished, delete gameobject
+        if(trigger == MonsterControllerBase.AnimationTriggers.FINISHED_DYING)
+            m_monsterContext.Die();
     }
 
     public override void EnterState()
     {
+        m_monsterContext.Animator.SetTrigger("Dead");
         m_monsterContext.ToggleCollider(false);
         GameManager.Instance.AwardPoints(m_monsterContext.PointValue);
     }
@@ -22,8 +24,6 @@ public class MonsterState_Dead : MonsterState
 
     public override void Update()
     {
-        //Temporary until animations are impemented
-        m_monsterContext.Die();
     }
 }
 

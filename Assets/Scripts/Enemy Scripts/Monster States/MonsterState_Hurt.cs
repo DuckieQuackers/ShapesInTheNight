@@ -3,27 +3,26 @@ using UnityEngine;
 
 public class MonsterState_Hurt : MonsterState
 {
-    float _timer = 0;
+    float _timer;
 
     public MonsterState_Hurt(MonsterControllerBase controller, StateMachine machine) : base(controller, machine) { }
 
     public override void AnimationTriggerEvent(MonsterControllerBase.AnimationTriggers trigger)
-    {
-        //When spawning animation is finished, return to attacking
-    }
+    {}
 
     public override void EnterState()
     {
+        m_monsterContext.Animator.SetBool("Stunned", true);
         _timer = m_monsterContext.HitStunDuration;
     }
 
     public override void ExitState()
     {
+        m_monsterContext.Animator.SetBool("Stunned", false);
     }
 
     public override void Update()
     {
-        //Temporary until animations are impemented
         _timer -= Time.deltaTime;
 
         if( _timer < 0)

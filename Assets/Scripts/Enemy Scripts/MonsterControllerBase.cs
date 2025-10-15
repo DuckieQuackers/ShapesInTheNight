@@ -5,7 +5,7 @@ using static ShadowController;
 
 public class MonsterControllerBase : MonoBehaviour, iDamage
 {
-    public enum AnimationTriggers { };
+    public enum AnimationTriggers { FINSHED_SPAWNING, ATTACK_OVER, FINISHED_DYING };
     public enum MonsterStates { SPAWNING, DEAD, ATTACK, MOVING, HURT, IDLE };
 
     protected Dictionary<MonsterStates, MonsterState> m_stateList = new Dictionary<MonsterStates, MonsterState>();
@@ -19,6 +19,7 @@ public class MonsterControllerBase : MonoBehaviour, iDamage
     #endregion
 
     Collider2D _collider;
+    Animator _animator;
 
     [SerializeField] protected float m_damage;
     [SerializeField] float _maxHP;
@@ -38,6 +39,7 @@ public class MonsterControllerBase : MonoBehaviour, iDamage
     public float HitStunDuration { get { return _hitStunDuration; } }
     public float IdlePauseDuration { get { return _idlePauseDuration; } }
     public float AggressionLevel { get { return _aggressionLevel; } }
+    public Animator Animator { get { return _animator; } }
 
     protected virtual void Awake()
     {
@@ -59,6 +61,7 @@ public class MonsterControllerBase : MonoBehaviour, iDamage
         m_stateMachine.Init(_spawnState);
 
         _collider = GetComponent<Collider2D>();
+        _animator = GetComponent<Animator>();
 
         m_currentHP = _maxHP;
     }
@@ -111,5 +114,11 @@ public class MonsterControllerBase : MonoBehaviour, iDamage
     {
         if (collision.gameObject.CompareTag("Player"))
             collision.gameObject.GetComponent<iDamage>().TakeDamage(m_damage);
+    }
+
+    public void AnimationTriggerEvent(AnimationTriggers trigger)
+    {
+        MonsterState current = (MonsterState)m_stateMachine.CurrentState;
+        current.AnimationTriggerEvent(trigger);
     }
 }

@@ -18,6 +18,7 @@ public class MonsterState_MeleeAttack : MonsterState
 
     public override void EnterState()
     {
+        m_monsterContext.Animator.SetBool("Attacking", true);
         m_monsterContext.SetSpeed(_meleeContext.ChargeSpeed);
         _targetPosition = GameManager.Instance.PlayerObject.transform.position;
         _velocity = (_targetPosition - m_monsterContext.transform.position).normalized * m_monsterContext.MoveSpeed;
@@ -25,6 +26,7 @@ public class MonsterState_MeleeAttack : MonsterState
 
     public override void ExitState()
     {
+        m_monsterContext.Animator.SetBool("Attacking", false);
         m_monsterContext.SetSpeed(1f);
     }
 

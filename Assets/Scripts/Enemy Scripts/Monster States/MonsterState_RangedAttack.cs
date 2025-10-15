@@ -4,7 +4,6 @@ using UnityEngine;
 public class MonsterState_RangedAttack : MonsterState
 {
     RangedMonsterController _rangedContext;
-    float timer;
 
     public MonsterState_RangedAttack(MonsterControllerBase controller, StateMachine machine) : base(controller, machine) 
     {
@@ -13,14 +12,14 @@ public class MonsterState_RangedAttack : MonsterState
 
     public override void AnimationTriggerEvent(MonsterControllerBase.AnimationTriggers trigger)
     {
+        if(trigger == MonsterControllerBase.AnimationTriggers.ATTACK_OVER)
+            m_stateMachine.ChangeState(m_monsterContext.GetMonsterState(MonsterControllerBase.MonsterStates.IDLE));
     }
 
     public override void EnterState()
     {
         _rangedContext.SpawnOrb();
-        
-        //Temporary until animations are implemented
-        timer = 1;
+        m_monsterContext.Animator.SetTrigger("Attack");
     }
 
     public override void ExitState()
@@ -30,11 +29,6 @@ public class MonsterState_RangedAttack : MonsterState
 
     public override void Update()
     {
-        //Temporary until animations are implemented
-        timer -= Time.deltaTime;
-
-        if (timer <= 0)
-            m_stateMachine.ChangeState(m_monsterContext.GetMonsterState(MonsterControllerBase.MonsterStates.MOVING));
     }
 }
 
