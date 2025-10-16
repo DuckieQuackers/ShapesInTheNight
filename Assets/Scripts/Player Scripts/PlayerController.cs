@@ -21,6 +21,8 @@ public class PlayerController : MonoBehaviour, iDamage
     [SerializeField] InputActionAsset _playerActions;
     [SerializeField] GameObject _dartAsset;
     [SerializeField] GameObject _flashConeAsset;
+    [SerializeField] List<AudioClip> _shootSounds;
+    [SerializeField] List<AudioClip> _hurtSounds;
     PlayerInput _inputScript;
     Animator _playerAnimator;
     public PlayerInput InputScript { get { return _inputScript; } }
@@ -109,6 +111,7 @@ public class PlayerController : MonoBehaviour, iDamage
     public void Spawndart()
     {
         ProjectileScript dart = Instantiate(_dartAsset, transform.position, Quaternion.identity).GetComponent<ProjectileScript>();
+        AudioManager.Instance.PlayAudioClip(_shootSounds, 1f);
 
         dart.Init(_dartDamage, GetMousePosition(), _dartSpeed);
     }
@@ -127,8 +130,9 @@ public class PlayerController : MonoBehaviour, iDamage
     {
         _currentHP -= damage;
         UiManager.Instance.UpdateHealthBar(_currentHP/_maxHP);
+        AudioManager.Instance.PlayAudioClip(_hurtSounds, 1);
 
-        if(_currentHP <= 0) 
+        if (_currentHP <= 0) 
             GameManager.Instance.GameOver();
     }
 

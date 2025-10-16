@@ -198,6 +198,7 @@ GameObject:
   - component: {fileID: 5986207461580389681}
   - component: {fileID: 4119367278644922495}
   - component: {fileID: 7000768790213290780}
+  - component: {fileID: 6853863816715870150}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -367,6 +368,11 @@ MonoBehaviour:
   _playerActions: {fileID: -944628639613478452, guid: 6d309a1d835cf1e4ca28815564b1f955, type: 3}
   _dartAsset: {fileID: 5351001112862723173, guid: 659ceb811c190ea459cb3d5b056c8a39, type: 3}
   _flashConeAsset: {fileID: 1213688043034489122}
+  _shootSounds:
+  - {fileID: 8300000, guid: cecb014c505df4f44a7761fdb057c9dc, type: 3}
+  _hurtSounds:
+  - {fileID: 8300000, guid: 732ef12d068ac434fa838808a6d74fde, type: 3}
+  - {fileID: 8300000, guid: ed4e4b355003ed44aa74a7724b771670, type: 3}
   _moveSpeed: 5
   _dartSpeed: 15
   _dartDamage: 1
@@ -420,3 +426,11 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!81 &6853863816715870150
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3645752377058842019}
+  m_Enabled: 1

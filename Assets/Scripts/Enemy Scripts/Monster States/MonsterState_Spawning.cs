@@ -13,6 +13,7 @@ public class MonsterState_Spawning : MonsterState
 
     public override void EnterState()
     {
+        AudioManager.Instance.PlayAudioClip(m_monsterContext.SpawningSounds, 1);
     }
 
     public override void ExitState()

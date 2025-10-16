@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -16,6 +17,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] float _spawnCooldownReduction;
     [SerializeField] float _spawnCooldownSpread;
     [SerializeField] int _maxShadowCount;
+    [SerializeField] List<AudioClip> _shadowSpawnSounds;
     int _shadowCount;
     float _spawnTimer;
     float _playerScore;
@@ -56,7 +58,11 @@ public class GameManager : MonoBehaviour
     {
         float number_of_enemies = GetDifficultyValue() * _numberOfEnemySpawns  + Random.Range(0, _numberOfEnemySpread);
 
-        for(int i = 0;  i < number_of_enemies; i++)
+
+        if (_shadowCount < _maxShadowCount)
+            AudioManager.Instance.PlayAudioClip(_shadowSpawnSounds, 1);
+
+        for (int i = 0;  i < number_of_enemies; i++)
         {
             if(_shadowCount >= _maxShadowCount)
                 break;

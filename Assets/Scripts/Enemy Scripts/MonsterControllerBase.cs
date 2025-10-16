@@ -29,6 +29,10 @@ public class MonsterControllerBase : MonoBehaviour, iDamage
     [SerializeField] float _roamRange;
     [SerializeField] float _aggressionLevel;
     [SerializeField] float _pointValue;
+    [SerializeField] List<AudioClip> _spawnSounds;
+    [SerializeField] List<AudioClip> _hurtSounds;
+    [SerializeField] List<AudioClip> _attackSounds;
+    [SerializeField] List<AudioClip> _deadSounds;
     protected float m_currentHP;
     protected float m_currentSpeed;
     bool _damageable;
@@ -40,6 +44,8 @@ public class MonsterControllerBase : MonoBehaviour, iDamage
     public float IdlePauseDuration { get { return _idlePauseDuration; } }
     public float AggressionLevel { get { return _aggressionLevel; } }
     public Animator Animator { get { return _animator; } }
+    public List<AudioClip> AttackSounds { get { return _attackSounds; } }
+    public List<AudioClip> SpawningSounds { get { return _spawnSounds; } }
 
     protected virtual void Awake()
     {
@@ -81,9 +87,15 @@ public class MonsterControllerBase : MonoBehaviour, iDamage
         m_currentHP -= damage;
 
         if (m_currentHP <= 0)
+        {
             m_stateMachine.ChangeState(_deadState);
+            AudioManager.Instance.PlayAudioClip(_deadSounds, 1);
+        }
         else
+        {
             m_stateMachine.ChangeState(_hurtState);
+            AudioManager.Instance.PlayAudioClip(_hurtSounds, 1);
+        }
     }
 
     public void ToggleCollider(bool setting)

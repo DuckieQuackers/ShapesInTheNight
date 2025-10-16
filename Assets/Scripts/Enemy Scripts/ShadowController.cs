@@ -17,6 +17,7 @@ public class ShadowController : MonoBehaviour
     #endregion
 
     [SerializeField] List<GameObject> _monsterList;
+    [SerializeField] List<AudioClip> _exposedSounds;
     Collider2D _collider;
     Animator _animator;
 
@@ -69,6 +70,7 @@ public class ShadowController : MonoBehaviour
     {
         if (_stateMachine.CurrentState != _spawningState)
         {
+            AudioManager.Instance.PlayAudioClip(_exposedSounds, 1);
             _animator.SetTrigger("Exposed");
             _stateMachine.ChangeState(_exposedState);
         }

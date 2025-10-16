@@ -111,6 +111,14 @@ MonoBehaviour:
   _roamRange: 2.5
   _aggressionLevel: 0.5
   _pointValue: 10
+  _spawnSounds:
+  - {fileID: 8300000, guid: 2a9b590077bd38d45af111aebafea676, type: 3}
+  _hurtSounds:
+  - {fileID: 8300000, guid: 96256b0577498fe46adbd05afe493cd9, type: 3}
+  _attackSounds:
+  - {fileID: 8300000, guid: e1bb5433646021e4d8922bf6e93c2ba6, type: 3}
+  _deadSounds:
+  - {fileID: 8300000, guid: 66081e21fae99fd43b3ccee8c8cc7a78, type: 3}
   _chargeSpeed: 2
 --- !u!61 &3865161294921335814
 BoxCollider2D:

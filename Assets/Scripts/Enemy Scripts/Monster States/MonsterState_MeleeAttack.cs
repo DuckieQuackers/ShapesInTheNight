@@ -22,6 +22,7 @@ public class MonsterState_MeleeAttack : MonsterState
         m_monsterContext.SetSpeed(_meleeContext.ChargeSpeed);
         _targetPosition = GameManager.Instance.PlayerObject.transform.position;
         _velocity = (_targetPosition - m_monsterContext.transform.position).normalized * m_monsterContext.MoveSpeed;
+        AudioManager.Instance.PlayAudioClip(m_monsterContext.AttackSounds, 1);
     }
 
     public override void ExitState()

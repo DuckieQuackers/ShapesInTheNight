@@ -106,6 +106,9 @@ MonoBehaviour:
   _monsterList:
   - {fileID: 6181071425462158270, guid: 4783da14acdb95048a582f63cef69c6a, type: 3}
   - {fileID: 6181071425462158270, guid: 52a1dc2dc19b6ae409bc81fbdf21a8f5, type: 3}
+  _exposedSounds:
+  - {fileID: 8300000, guid: 9e679c4276c91e347803c3133e32df07, type: 3}
+  - {fileID: 8300000, guid: 04bb794cfe47d704ab8f04ff1ec529d9, type: 3}
   _moveSpeed: 3
   _damage: 1
   _pointValue: 5

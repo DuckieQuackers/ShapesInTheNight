@@ -52,3 +52,5 @@ MonoBehaviour:
   _spawnCooldownReduction: 5
   _spawnCooldownSpread: 2
   _maxShadowCount: 50
+  _shadowSpawnSounds:
+  - {fileID: 8300000, guid: 691cee72733a84a4d9df9a04a5fc0b97, type: 3}

@@ -1,5 +1,6 @@
 using System.Threading;
 using UnityEngine;
+using static UnityEngine.RuleTile.TilingRuleOutput;
 
 public class MonsterState_RangedAttack : MonsterState
 {
@@ -19,6 +20,7 @@ public class MonsterState_RangedAttack : MonsterState
     public override void EnterState()
     {
         _rangedContext.SpawnOrb();
+        AudioManager.Instance.PlayAudioClip(m_monsterContext.AttackSounds, 1);
         m_monsterContext.Animator.SetTrigger("Attack");
     }
 
