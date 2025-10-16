@@ -12,10 +12,11 @@ public class ProjectileScript : MonoBehaviour
         Destroy(gameObject, _lifeTime);
     }
 
-    public void Init(float damage, Vector3 velocity)
+    public void Init(float damage, Vector3 velocity, float speed)
     {
+        transform.rotation = Quaternion.LookRotation(transform.forward, velocity);
         _damage = damage;
-        _velocity = velocity;
+        _velocity = velocity * speed;
     }
 
     public void Update()

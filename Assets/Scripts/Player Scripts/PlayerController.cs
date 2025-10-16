@@ -110,7 +110,7 @@ public class PlayerController : MonoBehaviour, iDamage
     {
         ProjectileScript dart = Instantiate(_dartAsset, transform.position, Quaternion.identity).GetComponent<ProjectileScript>();
 
-        dart.Init(_dartDamage, GetMousePosition() * _dartSpeed);
+        dart.Init(_dartDamage, GetMousePosition(), _dartSpeed);
     }
 
     public void SetConeActive(bool active)

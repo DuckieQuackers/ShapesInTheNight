@@ -22,6 +22,6 @@ public class RangedMonsterController : MonsterControllerBase
     {
         ProjectileScript dart = Instantiate(_orbAsset, transform.position, Quaternion.identity).GetComponent<ProjectileScript>();
 
-        dart.Init(m_damage, (GameManager.Instance.PlayerObject.transform.position - transform.position).normalized * _orbSpeed);
+        dart.Init(m_damage, (GameManager.Instance.PlayerObject.transform.position - transform.position).normalized, _orbSpeed);
     }
 }

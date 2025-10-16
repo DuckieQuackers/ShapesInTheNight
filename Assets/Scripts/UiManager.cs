@@ -10,6 +10,7 @@ public class UiManager : MonoBehaviour
 
     [SerializeField] Slider _healthBar;
     [SerializeField] TMP_Text _scoreText;
+    [SerializeField] TMP_Text _gameOverScoreText;
     [SerializeField] GameObject _pauseMenu;
     [SerializeField] GameObject _gameOverMenu;
 
@@ -32,6 +33,7 @@ public class UiManager : MonoBehaviour
     public void UpdateScoreCounter(float value)
     {
         _scoreText.text = "Score: " + value;
+        _gameOverScoreText.text = "Final score: " + value;
     }
 
     public void TogglePauseMenu(bool toggle)
@@ -40,7 +42,7 @@ public class UiManager : MonoBehaviour
     }
     public void ToggleGameOverMenu(bool toggle)
     {
-        _pauseMenu.SetActive(toggle);
+        _gameOverMenu.SetActive(toggle);
     }
 
     public void Resume()
