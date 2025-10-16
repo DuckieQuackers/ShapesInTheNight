@@ -13,11 +13,13 @@ public class PlayerState_Flash : PlayerState
     {
         m_playerContext.SetWalkSpeed(0.66f);
         m_playerContext.SetConeActive(true);
+        m_playerContext.PlayerAnimator.SetFloat("Flashlight", 1);
     }
 
     public override void ExitState()
     {
         m_playerContext.SetConeActive(false);
+        m_playerContext.PlayerAnimator.SetFloat("Flashlight", -1);
     }
 
     public override void Update()

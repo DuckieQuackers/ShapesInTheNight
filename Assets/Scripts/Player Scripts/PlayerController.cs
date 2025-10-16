@@ -5,7 +5,7 @@ using UnityEngine.Rendering;
 
 public class PlayerController : MonoBehaviour, iDamage
 {
-    public enum AnimationTriggers { };
+    public enum AnimationTriggers { RELOAD_COMPLETE };
     public enum PlayerStates {IDLE, AIM, FLASH, HURT, DEAD };
 
     //State machine variables
@@ -21,9 +21,10 @@ public class PlayerController : MonoBehaviour, iDamage
     [SerializeField] InputActionAsset _playerActions;
     [SerializeField] GameObject _dartAsset;
     [SerializeField] GameObject _flashConeAsset;
-    Camera _camera;
     PlayerInput _inputScript;
+    Animator _playerAnimator;
     public PlayerInput InputScript { get { return _inputScript; } }
+    public Animator PlayerAnimator { get { return _playerAnimator; } }
 
     //Player variables
     [SerializeField] float _moveSpeed;
@@ -56,7 +57,8 @@ public class PlayerController : MonoBehaviour, iDamage
 
         _inputScript.EnableInput();
 
-        _camera = FindFirstObjectByType<Camera>();
+        _playerAnimator = GetComponent<Animator>();
+        _playerAnimator.SetFloat("Flashlight", -1);
 
         _currentSpeed = _moveSpeed;
         _currentHP = _maxHP;
@@ -67,18 +69,28 @@ public class PlayerController : MonoBehaviour, iDamage
     {
         _stateMachine.CurrentState.Update();
         Walk();
+        UpdateSpriteDirection();
     }
 
+    void UpdateSpriteDirection()
+    {
+        _playerAnimator.SetFloat("Direction", GetMousePosition().x);
+    }
 
     void Walk()
     {
         Vector2 input_vector = _inputScript.GetMoveVector() * _currentSpeed * Time.deltaTime;
         transform.position = new Vector2(transform.position.x + input_vector.x, transform.position.y + input_vector.y);
+
+        if (input_vector != Vector2.zero)
+            _playerAnimator.SetBool("Walking", true);
+        else
+            _playerAnimator.SetBool("Walking", false);
     }
 
     public Vector3 GetMousePosition()
     {
-        Vector3 mouse_vec = _camera.ScreenToWorldPoint(_inputScript.GetAimVector());
+        Vector3 mouse_vec = Camera.main.ScreenToWorldPoint(_inputScript.GetAimVector());
         mouse_vec.z = 0;
 
         return (mouse_vec - transform.position).normalized;
@@ -123,5 +135,11 @@ public class PlayerController : MonoBehaviour, iDamage
     public void OnPause()
     {
         GameManager.Instance.TogglePause();
+    }
+
+    public void AnimationTriggerEvent(AnimationTriggers trigger)
+    {
+        PlayerState current = (PlayerState)_stateMachine.CurrentState;
+        current.AnimationTriggerEvent(trigger);
     }
 }
